@@ -109,11 +109,12 @@ pub struct Page<D> {
 }
 
 /// Every SeAT login asks for these: the login's JWT claims rely on them
-pub const SEAT_LOGIN_SCOPES: [ESIScope; 4] = [
+pub const SEAT_LOGIN_SCOPES: [ESIScope; 5] = [
     ESIScope::CAS_OpenID,
     ESIScope::CAS_Accounts,
     ESIScope::CAS_Groups,
     ESIScope::CAS_Passthrough,
+    ESIScope::CAS_OfflineAccess,
 ];
 
 /// Pins the response shapes of ESI's unversioned routes. Changing it can change what they return,
@@ -137,6 +138,7 @@ pub enum ESIScope {
 
     CAS_Groups,
     CAS_Passthrough,
+    CAS_OfflineAccess,
 }
 
 impl ESIScope {
@@ -156,6 +158,7 @@ impl ESIScope {
             CAS_Accounts => "accounts",
             CAS_Groups => "groups",
             CAS_Passthrough => "passthrough",
+            CAS_OfflineAccess => "offline_access",
         }
     }
 }
